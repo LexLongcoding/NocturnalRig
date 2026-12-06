@@ -1,0 +1,31 @@
+GARGOYLE RIG - Windows (64-bit)
+==============================
+
+VST3 PLUGIN
+  1. Copy the whole "Gargoyle Rig.vst3" folder to:
+       C:\Program Files\Common Files\VST3\
+     (Windows will ask for administrator permission - click Continue.)
+  2. In your DAW, rescan plugins. Gargoyle Rig appears as an effect (Fx / Distortion / Amp).
+
+GETTING THE GUITAR IN
+  Plug your guitar into an audio interface (an instrument / Hi-Z input), put Gargoyle Rig
+  on that track and arm / monitor it. If the INPUT meter hits the top or everything sounds
+  fuzzy even on the clean channel, turn INPUT down (hot pickups); if it's weak, turn it up.
+  For low-latency monitoring use a small buffer (64-128 samples, ASIO on Windows).
+
+STANDALONE
+  Double-click "Gargoyle Rig.exe" - no install needed.
+  Click "Options" (top-left) -> "Audio/MIDI Settings..." to choose your audio interface
+  (input = your guitar, output = your speakers / headphones). Use headphones at first.
+
+  Windows may show "Windows protected your PC" the first time, because the app
+  isn't signed with a paid code-signing certificate. Click "More info" ->
+  "Run anyway". This only happens once.
+
+PRESETS
+  Saved presets:   %APPDATA%\Gargoyle Rig\Presets
+  (paste into the Explorer address bar). The Standalone and the VST3 share them.
+
+LICENSE
+  Gargoyle Rig is free, open-source software under the GNU AGPL v3.0 or
+  later (see LICENSE.txt).
