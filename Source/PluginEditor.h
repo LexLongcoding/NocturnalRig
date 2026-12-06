@@ -1,4 +1,4 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #pragma once
@@ -8,7 +8,7 @@
 #include "UI/Widgets.h"
 
 // One scene on a fixed 1280x760 canvas (scaled to the window): a night cathedral, the
-// GARGOYLE 65 head in the middle, the CATHEDRAL 808 on the floor, and the GATE, CAB and
+// RAVEN AMP head in the middle, the MIASMA DRIVE on the floor, and the GATE, CAB and
 // LEVELS panels beside it. Header: logo, preset LCD (click for save / load / import /
 // export), tuner, MIDI LEARN.
 
@@ -133,11 +133,11 @@ private:
     bool muted = false;
 };
 
-class GargoyleAudioProcessorEditor : public juce::AudioProcessorEditor, private juce::Timer
+class NocturnalAudioProcessorEditor : public juce::AudioProcessorEditor, private juce::Timer
 {
 public:
-    explicit GargoyleAudioProcessorEditor (GargoyleAudioProcessor&);
-    ~GargoyleAudioProcessorEditor() override;
+    explicit NocturnalAudioProcessorEditor (NocturnalAudioProcessor&);
+    ~NocturnalAudioProcessorEditor() override;
     void resized() override;
     bool keyPressed (const juce::KeyPress&) override;
     void setLearnMode (bool);
@@ -163,7 +163,7 @@ private:
     void exportPreset();
     void chooseIr();
 
-    GargoyleAudioProcessor& proc;
+    NocturnalAudioProcessor& proc;
     Theme::FontKeeper fonts;
     Theme::LookAndFeel lnf;
     UiContext ctx;
@@ -183,5 +183,5 @@ private:
     std::unique_ptr<juce::FileChooser> chooser;
     int seenCcLearnCount = 0, tickCount = 0;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (GargoyleAudioProcessorEditor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (NocturnalAudioProcessorEditor)
 };

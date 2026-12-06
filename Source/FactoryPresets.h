@@ -1,4 +1,4 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #pragma once
@@ -15,7 +15,7 @@
 // Where the settings come from (all public posts; real rigs, guitars and rooms vary):
 //  - DAHLIA RHYTHM: 5150/6505 settings posted for "metal in the style of ... the black dahlia
 //    murder" (Harmony Central 5150/6505 settings thread): Lead Pre 5.5, Post 4.5, Low 8, Mid 5,
-//    High 5.5, Res 8, Pres 8; with the usual OD808 boost (drive 0, tone noon, level full)
+//    High 5.5, Res 8, Pres 8; with the usual ODMiasma Drive boost (drive 0, tone noon, level full)
 //    that the band's guitarists are documented using, a gate, and Mesa 4x12 cabs as in
 //    photos of their rigs.
 //  - DAHLIA NOCTURNAL: song-tone guides for the 2007 "Nocturnal" era (OD808 -> ISP Decimator
@@ -26,7 +26,7 @@
 //    Pres 4, TS drive off, tone 11 o'clock, level max.
 //  - BRUTAL DEATH: Peavey forum 6505+ advice: Pre 5-8, Low 6-7, Mid 3, High 5-6, Post 2-3,
 //    Res 6, Pres 3-5.
-//  - 808 PUSHED: Ultimate Metal OD808 thread: Pre 6, Bass 7, Mid 6.5, Treble 4, Post 2.5,
+//  - DRIVE PUSHED: Ultimate Metal OD808 thread: Pre 6, Bass 7, Mid 6.5, Treble 4, Post 2.5,
 //    Res 6.5, Pres 5, 808 drive 10 o'clock, tone 8-9 o'clock, level 10 o'clock.
 namespace FactoryPresets
 {
@@ -70,7 +70,7 @@ namespace FactoryPresets
                 { "ld_pre", 7.0 }, { "ld_post", 2.5 }, { "eq_low", 6.5 }, { "eq_mid", 3.0 }, { "eq_high", 5.5 },
                 { "pa_res", 6.0 }, { "pa_pres", 4.0 }, { "gate_thresh", -54.0 }, { "out_level", 6.5 } } },
 
-            { "808 PUSHED", {
+            { "DRIVE PUSHED", {
                 { "od_drive", 3.0 }, { "od_tone", 1.5 }, { "od_level", 3.0 },
                 { "ld_pre", 6.0 }, { "ld_post", 2.5 }, { "eq_low", 7.0 }, { "eq_mid", 6.5 }, { "eq_high", 4.0 },
                 { "pa_res", 6.5 }, { "pa_pres", 5.0 }, { "out_level", 7.5 } } },

@@ -1,4 +1,4 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #include "PluginProcessor.h"
@@ -34,7 +34,7 @@ namespace
     }
 }
 
-juce::AudioProcessorValueTreeState::ParameterLayout GargoyleAudioProcessor::createLayout()
+juce::AudioProcessorValueTreeState::ParameterLayout NocturnalAudioProcessor::createLayout()
 {
     using U = Params::Unit;
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
@@ -51,18 +51,18 @@ juce::AudioProcessorValueTreeState::ParameterLayout GargoyleAudioProcessor::crea
     return layout;
 }
 
-int GargoyleAudioProcessor::paramIndexForId (const juce::String& id)
+int NocturnalAudioProcessor::paramIndexForId (const juce::String& id)
 {
     for (int i = 0; i < Params::numParams; ++i)
         if (id == Params::specs[i].id) return i;
     return -1;
 }
 
-GargoyleAudioProcessor::GargoyleAudioProcessor()
+NocturnalAudioProcessor::NocturnalAudioProcessor()
     : AudioProcessor (BusesProperties()
                           .withInput ("Input", juce::AudioChannelSet::mono(), true)
                           .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
-      apvts (*this, nullptr, "GARGOYLE_RIG", createLayout())
+      apvts (*this, nullptr, "NOCTURNAL_RIG", createLayout())
 {
     for (int i = 0; i < Params::numParams; ++i)
     {
@@ -79,9 +79,9 @@ GargoyleAudioProcessor::GargoyleAudioProcessor()
     presets.setIrPath = [this] (const juce::String& p) { if (juce::File (p).existsAsFile()) { userIrPath = p; loadedCab.store (-1); triggerAsyncUpdate(); } };
 }
 
-GargoyleAudioProcessor::~GargoyleAudioProcessor() { cancelPendingUpdate(); }
+NocturnalAudioProcessor::~NocturnalAudioProcessor() { cancelPendingUpdate(); }
 
-bool GargoyleAudioProcessor::isBusesLayoutSupported (const BusesLayout& l) const
+bool NocturnalAudioProcessor::isBusesLayoutSupported (const BusesLayout& l) const
 {
     const auto in = l.getMainInputChannelSet(), out = l.getMainOutputChannelSet();
     const bool inOk = in == juce::AudioChannelSet::mono() || in == juce::AudioChannelSet::stereo();
@@ -89,7 +89,7 @@ bool GargoyleAudioProcessor::isBusesLayoutSupported (const BusesLayout& l) const
     return inOk && outOk;
 }
 
-void GargoyleAudioProcessor::prepareToPlay (double sr, int block)
+void NocturnalAudioProcessor::prepareToPlay (double sr, int block)
 {
     sampleRateHz = sr;
     maxBlock = juce::jmax (64, block);
@@ -114,7 +114,7 @@ void GargoyleAudioProcessor::prepareToPlay (double sr, int block)
         triggerAsyncUpdate();
 }
 
-rig::Settings GargoyleAudioProcessor::currentSettings() const
+rig::Settings NocturnalAudioProcessor::currentSettings() const
 {
     rig::Settings s;
     s.inputDb = pv (ix.inTrim);
@@ -129,9 +129,9 @@ rig::Settings GargoyleAudioProcessor::currentSettings() const
 }
 
 // ---- cabinet IR loading (message thread)
-juce::String GargoyleAudioProcessor::irCredit (int cab) { return irFor (cab).credit; }
+juce::String NocturnalAudioProcessor::irCredit (int cab) { return irFor (cab).credit; }
 
-void GargoyleAudioProcessor::loadCabIr (int cab)
+void NocturnalAudioProcessor::loadCabIr (int cab)
 {
     if (cab == Params::cabUser)
     {
@@ -152,13 +152,13 @@ void GargoyleAudioProcessor::loadCabIr (int cab)
     loadedCab.store (cab);
 }
 
-void GargoyleAudioProcessor::handleAsyncUpdate()
+void NocturnalAudioProcessor::handleAsyncUpdate()
 {
     const int want = wantedCab.load();
     if (want != loadedCab.load()) loadCabIr (want);
 }
 
-bool GargoyleAudioProcessor::loadUserIr (const juce::File& f)
+bool NocturnalAudioProcessor::loadUserIr (const juce::File& f)
 {
     if (! f.existsAsFile()) return false;
     juce::AudioFormatManager fm; fm.registerBasicFormats();
@@ -174,7 +174,7 @@ bool GargoyleAudioProcessor::loadUserIr (const juce::File& f)
 }
 
 // ---- audio
-void GargoyleAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
+void NocturnalAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
     juce::ScopedNoDenormals noDenormals;
     for (const auto meta : midi)
@@ -192,7 +192,7 @@ void GargoyleAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
         processChunk (buffer, start, juce::jmin (maxBlock, total - start));
 }
 
-void GargoyleAudioProcessor::processChunk (juce::AudioBuffer<float>& buffer, int start, int n)
+void NocturnalAudioProcessor::processChunk (juce::AudioBuffer<float>& buffer, int start, int n)
 {
     engine.setSettings (currentSettings());
     const int inCh = getTotalNumInputChannels(), outCh = getTotalNumOutputChannels();
@@ -238,7 +238,7 @@ void GargoyleAudioProcessor::processChunk (juce::AudioBuffer<float>& buffer, int
 }
 
 // ---- MIDI CC learn
-void GargoyleAudioProcessor::handleController (int cc, int value)
+void NocturnalAudioProcessor::handleController (int cc, int value)
 {
     if (cc < 0 || cc >= numCcs) return;
     const int armed = learnCcParam.exchange (-1);
@@ -252,18 +252,18 @@ void GargoyleAudioProcessor::handleController (int cc, int value)
     const int idx = ccToParam[size_t (cc)].load();
     if (idx >= 0 && idx < Params::numParams) paramList[size_t (idx)]->setValueNotifyingHost (float (value) / 127.0f);
 }
-int GargoyleAudioProcessor::ccForParam (int p) const { for (int cc = 0; cc < numCcs; ++cc) if (ccToParam[size_t (cc)].load() == p) return cc; return -1; }
-void GargoyleAudioProcessor::clearCcForParam (int p) { for (auto& c : ccToParam) if (c.load() == p) c.store (-1); }
-void GargoyleAudioProcessor::clearAllCcs() { for (auto& c : ccToParam) c.store (-1); }
+int NocturnalAudioProcessor::ccForParam (int p) const { for (int cc = 0; cc < numCcs; ++cc) if (ccToParam[size_t (cc)].load() == p) return cc; return -1; }
+void NocturnalAudioProcessor::clearCcForParam (int p) { for (auto& c : ccToParam) if (c.load() == p) c.store (-1); }
+void NocturnalAudioProcessor::clearAllCcs() { for (auto& c : ccToParam) c.store (-1); }
 
-juce::String GargoyleAudioProcessor::ccMapToString() const
+juce::String NocturnalAudioProcessor::ccMapToString() const
 {
     juce::StringArray items;
     for (int cc = 0; cc < numCcs; ++cc)
         if (const int i = ccToParam[size_t (cc)].load(); i >= 0 && i < Params::numParams) items.add (juce::String (cc) + "=" + Params::specs[i].id);
     return items.joinIntoString (",");
 }
-void GargoyleAudioProcessor::ccMapFromString (const juce::String& t)
+void NocturnalAudioProcessor::ccMapFromString (const juce::String& t)
 {
     clearAllCcs();
     for (const auto& item : juce::StringArray::fromTokens (t, ",", ""))
@@ -275,28 +275,28 @@ void GargoyleAudioProcessor::ccMapFromString (const juce::String& t)
 }
 
 // ---- state
-juce::AudioProcessorEditor* GargoyleAudioProcessor::createEditor() { return new GargoyleAudioProcessorEditor (*this); }
+juce::AudioProcessorEditor* NocturnalAudioProcessor::createEditor() { return new NocturnalAudioProcessorEditor (*this); }
 
-void GargoyleAudioProcessor::getStateInformation (juce::MemoryBlock& dest)
+void NocturnalAudioProcessor::getStateInformation (juce::MemoryBlock& dest)
 {
     auto state = apvts.copyState();
-    juce::ValueTree extra ("GargoyleExtra");
+    juce::ValueTree extra ("NocturnalExtra");
     extra.setProperty ("ccMap", ccMapToString(), nullptr);
     extra.setProperty ("uiScale", uiScale, nullptr);
     extra.setProperty ("presetName", presets.getCurrentName(), nullptr);
     extra.setProperty ("presetModified", presets.isModified(), nullptr);
     extra.setProperty ("irPath", userIrPath, nullptr);
-    state.removeChild (state.getChildWithName ("GargoyleExtra"), nullptr);
+    state.removeChild (state.getChildWithName ("NocturnalExtra"), nullptr);
     state.appendChild (extra, nullptr);
     if (auto xml = state.createXml()) copyXmlToBinary (*xml, dest);
 }
 
-void GargoyleAudioProcessor::setStateInformation (const void* data, int size)
+void NocturnalAudioProcessor::setStateInformation (const void* data, int size)
 {
     auto xml = getXmlFromBinary (data, size);
     if (xml == nullptr || ! xml->hasTagName (apvts.state.getType())) return;
     auto state = juce::ValueTree::fromXml (*xml);
-    const auto extra = state.getChildWithName ("GargoyleExtra");
+    const auto extra = state.getChildWithName ("NocturnalExtra");
     state.removeChild (extra, nullptr);
     apvts.replaceState (state);
     if (extra.isValid())
@@ -311,4 +311,4 @@ void GargoyleAudioProcessor::setStateInformation (const void* data, int size)
     triggerAsyncUpdate();
 }
 
-juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new GargoyleAudioProcessor(); }
+juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new NocturnalAudioProcessor(); }

@@ -1,9 +1,9 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Plugin-level tests: every preset, every bundled cab, user IR loading, tuner mute, preset
 // import / export, state round trip, MIDI CC learn, mono/stereo, and editor screenshots.
-// Usage: GargoyleTests <output folder>
+// Usage: NocturnalTests <output folder>
 
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
@@ -39,7 +39,7 @@ namespace
     };
 
     struct Stats { double rmsDb = -200; float peak = 0; bool finite = true; };
-    Stats render (GargoyleAudioProcessor& p, double seconds, int outCh = 2, bool skipFirst = true)
+    Stats render (NocturnalAudioProcessor& p, double seconds, int outCh = 2, bool skipFirst = true)
     {
         juce::AudioBuffer<float> buf (juce::jmax (1, outCh), block);
         juce::MidiBuffer midi;
@@ -63,9 +63,9 @@ namespace
         return s;
     }
 
-    std::unique_ptr<GargoyleAudioProcessor> make (int inCh = 1, int outCh = 2)
+    std::unique_ptr<NocturnalAudioProcessor> make (int inCh = 1, int outCh = 2)
     {
-        auto p = std::make_unique<GargoyleAudioProcessor>();
+        auto p = std::make_unique<NocturnalAudioProcessor>();
         auto layout = p->getBusesLayout();
         layout.inputBuses.getReference (0) = juce::AudioChannelSet::canonicalChannelSet (inCh);
         layout.outputBuses.getReference (0) = juce::AudioChannelSet::canonicalChannelSet (outCh);
@@ -74,7 +74,7 @@ namespace
         juce::MessageManager::getInstance()->runDispatchLoopUntil (200);   // let the IR load
         return p;
     }
-    void setParam (GargoyleAudioProcessor& p, const char* id, float v)
+    void setParam (NocturnalAudioProcessor& p, const char* id, float v)
     {
         auto* prm = p.apvts.getParameter (id);
         prm->setValueNotifyingHost (prm->convertTo0to1 (v));
@@ -157,7 +157,7 @@ int main (int argc, char** argv)
         const auto s = render (*p, 1.0);
         check (loaded && int (p->apvts.getRawParameterValue ("cab_type")->load()) == Params::cabUser && s.finite && s.peak > 0.001f,
                "user IR loads and plays (" + p->getUserIrName() + ")");
-        const auto exported = outDir.getChildFile ("test_preset.gargoyle");
+        const auto exported = outDir.getChildFile ("test_preset.nocturnal");
         setParam (*p, "ld_pre", 7.3f);
         check (p->presets.exportToFile (exported), "preset exports to a file");
         auto q = make();
@@ -191,7 +191,7 @@ int main (int argc, char** argv)
     // ---- CC learn + state round trip
     {
         auto p = make();
-        const int idx = GargoyleAudioProcessor::paramIndexForId ("ld_pre");
+        const int idx = NocturnalAudioProcessor::paramIndexForId ("ld_pre");
         p->armCcLearn (idx);
         juce::AudioBuffer<float> buf (2, block); buf.clear();
         juce::MidiBuffer midi; midi.addEvent (juce::MidiMessage::controllerEvent (1, 20, 127), 0);
@@ -266,7 +266,7 @@ int main (int argc, char** argv)
         for (int i = 0; i < 30; ++i) { render (*p, 0.08, 2, false); pump (35); }
         snapshot (*ed, outDir.getChildFile ("editor.png"));
         check (ed->getWidth() == Theme::designWidth, "editor screenshot (" + juce::String (ed->getWidth()) + "x" + juce::String (ed->getHeight()) + ")");
-        if (auto* e = dynamic_cast<GargoyleAudioProcessorEditor*> (ed.get()))
+        if (auto* e = dynamic_cast<NocturnalAudioProcessorEditor*> (ed.get()))
         {
             e->setLearnMode (true); pump (100);
             snapshot (*ed, outDir.getChildFile ("learn_mode.png"));

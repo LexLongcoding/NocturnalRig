@@ -1,4 +1,4 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #include "PresetManager.h"
@@ -21,7 +21,7 @@ PresetManager::~PresetManager()
 juce::File PresetManager::getUserFolder()
 {
     return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-               .getChildFile ("Gargoyle Rig").getChildFile ("Presets");
+               .getChildFile ("Nocturnal Rig").getChildFile ("Presets");
 }
 
 juce::String PresetManager::sanitiseName (const juce::String& name)
@@ -112,7 +112,7 @@ bool PresetManager::load (int index)
     else
     {
         auto xml = juce::XmlDocument::parse (e.file);
-        if (xml == nullptr || ! xml->hasTagName ("GargoylePreset"))
+        if (xml == nullptr || ! xml->hasTagName ("NocturnalPreset"))
             return false;
         for (auto* p : xml->getChildWithTagNameIterator ("Param"))
             values.emplace_back (p->getStringAttribute ("id"), static_cast<float> (p->getDoubleAttribute ("value")));
@@ -136,7 +136,7 @@ void PresetManager::loadNext (int direction)
 static std::unique_ptr<juce::XmlElement> makeXml (juce::AudioProcessorValueTreeState& state, const juce::String& name,
                                                    const std::function<juce::String()>& getIr)
 {
-    auto xml = std::make_unique<juce::XmlElement> ("GargoylePreset");
+    auto xml = std::make_unique<juce::XmlElement> ("NocturnalPreset");
     xml->setAttribute ("name", name);
     xml->setAttribute ("version", 1);
     for (const auto& spec : Params::specs)
@@ -160,7 +160,7 @@ bool PresetManager::exportToFile (const juce::File& file) const
 bool PresetManager::importFromFile (const juce::File& file)
 {
     auto xml = juce::XmlDocument::parse (file);
-    if (xml == nullptr || ! xml->hasTagName ("GargoylePreset"))
+    if (xml == nullptr || ! xml->hasTagName ("NocturnalPreset"))
         return false;
     std::vector<std::pair<juce::String, float>> values;
     for (auto* p : xml->getChildWithTagNameIterator ("Param"))

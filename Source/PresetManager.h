@@ -1,4 +1,4 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #pragma once
@@ -8,10 +8,10 @@
 #include <vector>
 
 // Presets = every parameter with Params::Spec::inPatch, saved by name. Factory presets
-// are built in (FactoryPresets.h); user presets are .gargoyle files (small XML) in:
-//   Windows  %APPDATA%\Gargoyle Rig\Presets
-//   macOS    ~/Library/Gargoyle Rig/Presets
-//   Linux    ~/.config/Gargoyle Rig/Presets
+// are built in (FactoryPresets.h); user presets are .nocturnal files (small XML) in:
+//   Windows  %APPDATA%\Nocturnal Rig\Presets
+//   macOS    ~/Library/Nocturnal Rig/Presets
+//   Linux    ~/.config/Nocturnal Rig/Presets
 // TUNE (mute) and MIDI CC assignments are NOT part of a preset. A user IR's path is.
 //
 // Values are stored in real units (dB, Hz, seconds...) by parameter ID, so presets
@@ -32,7 +32,7 @@ public:
     ~PresetManager() override;
 
     static juce::File getUserFolder();
-    static constexpr const char* fileExtension = ".gargoyle";
+    static constexpr const char* fileExtension = ".nocturnal";
 
     void refresh();                                   // rescan factory + user patches
     const std::vector<Entry>& getEntries() const      { return entries; }

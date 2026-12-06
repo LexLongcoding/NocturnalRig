@@ -1,8 +1,8 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Loads the built .vst3 the way a DAW does, runs a bass signal through it and checks the
-// output, the state and the editor. Usage: GargoyleHostTest "path/to/Gargoyle Rig.vst3"
+// output, the state and the editor. Usage: NocturnalHostTest "path/to/Nocturnal Rig.vst3"
 
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <cstdio>
@@ -10,7 +10,7 @@
 int main (int argc, char** argv)
 {
     juce::ScopedJuceInitialiser_GUI gui;
-    if (argc < 2) { std::printf ("usage: GargoyleHostTest <plugin.vst3>\n"); return 2; }
+    if (argc < 2) { std::printf ("usage: NocturnalHostTest <plugin.vst3>\n"); return 2; }
 
     juce::VST3PluginFormat format;
     juce::OwnedArray<juce::PluginDescription> found;

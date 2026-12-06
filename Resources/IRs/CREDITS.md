@@ -14,8 +14,8 @@ file `trunk/src/LV2/DSP/cab_data.cc`, written to 24-bit mono WAV at 48 kHz witho
 
 Copyright (C) 2012 Hermann Meyer, Andreas Degert, Pete Shorthose, Steve Poskitt.
 The source file is licensed "GPL version 2 or later"; Guitarix as a whole is conveyed under
-GPL version 3 or later (see GUITARIX-COPYING.txt). Gargoyle Rig is licensed AGPL-3.0-or-later;
+GPL version 3 or later (see GUITARIX-COPYING.txt). Nocturnal Rig is licensed AGPL-3.0-or-later;
 GPLv3 section 13 / AGPLv3 section 13 allow combining the two.
 
 Brand names in the Guitarix data ("Mesa", "Marshall") describe the cabinets that were measured;
-Gargoyle Rig is not affiliated with those companies.
+Nocturnal Rig is not affiliated with those companies.

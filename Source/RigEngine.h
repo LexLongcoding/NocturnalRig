@@ -1,4 +1,4 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #pragma once
@@ -6,9 +6,9 @@
 #include <cmath>
 #include <vector>
 
-// Gargoyle Rig DSP, JUCE-free so it can be tested on its own (Tests/dsp_test.cpp).
+// Nocturnal Rig DSP, JUCE-free so it can be tested on its own (Tests/dsp_test.cpp).
 //
-//   guitar -> INPUT trim -> CATHEDRAL 808 (OD808-style) -> GATE -> GARGOYLE 65 preamp
+//   guitar -> INPUT trim -> MIASMA DRIVE (OD808-style) -> GATE -> RAVEN AMP preamp
 //          -> tone stack -> POST -> power amp (RESONANCE, PRESENCE) -> cab (IR or modelled)
 //
 // The pedal and amp run oversampled (the plug-in uses 4x); the cab runs at the host rate.
@@ -251,7 +251,7 @@ namespace rig
                 const float in = x[i] * sIn.next();
                 st.inPeak = std::max (st.inPeak, std::abs (in));
 
-                // ---- Cathedral 808
+                // ---- Miasma Drive
                 const float odMix = sOdMix.next(), odLvl = sOdLevel.next();
                 float v = in;
                 {
@@ -280,7 +280,7 @@ namespace rig
                 }
                 else st.gateOpen = true;
 
-                // ---- Gargoyle 65 preamp
+                // ---- Raven Amp preamp
                 const float pre = sPre.next();
                 const float chan = sChan.next();
                 float lead = 0.0f, rhythm = 0.0f;

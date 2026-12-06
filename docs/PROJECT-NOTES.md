@@ -1,11 +1,11 @@
-# Gargoyle Rig - project notes
+# Nocturnal Rig - project notes
 
 Last updated 2026-12-06, version 0.1.0. AGPL-3.0-or-later, copyright LexLongcoding.
 Sister projects: Bassline YF-21, X-9 Bass Synth Compressor, Decu6000 (shared widget, preset and MIDI-learn code).
 
 ## What it is
-Mono-in guitar amp sim (VST3 + Standalone, Windows + Linux, JUCE 8.0.4): Cathedral 808 (OD808-style) -> noise gate ->
-Gargoyle 65 (5150/6505-style head) -> cab (5 Guitarix IRs, modelled cab, user IR, off) -> output. Mono/stereo in, mono/stereo out.
+Mono-in guitar amp sim (VST3 + Standalone, Windows + Linux, JUCE 8.0.4): Miasma Drive (OD808-style) -> noise gate ->
+Raven Amp (5150/6505-style head) -> cab (5 Guitarix IRs, modelled cab, user IR, off) -> output. Mono/stereo in, mono/stereo out.
 
 ## Decisions
 - Names: no band / manufacturer names in the product or UI (trademarks); "inspired by" + disclaimer in docs.
@@ -27,9 +27,16 @@ Gargoyle 65 (5150/6505-style head) -> cab (5 Guitarix IRs, modelled cab, user IR
 - Factory preset sources are listed in `Source/FactoryPresets.h`; out_level trims level-match them (tests: +-2 dB).
 
 ## Tests
-`Tests/dsp_test.cpp` (17 checks, no JUCE), `GargoyleTests` (31 checks incl. demo WAV + screenshots), `GargoyleHostTest`.
+`Tests/dsp_test.cpp` (17 checks, no JUCE), `NocturnalTests` (31 checks incl. demo WAV + screenshots), `NocturnalHostTest`.
 
 ## Ideas / not done
 - No real-guitar listening yet (synthetic Karplus-Strong plucks only) - tune gain staging with a real DI.
 - Possible: per-stage component-level (WDF) preamp, power-amp/speaker impedance interaction, stereo doubling, mic
   position for the modelled cab, a pedal input buffer/impedance interaction.
+
+## Scene art (Source/UI/Stone.cpp)
+- Everything is procedural and drawn once into the cached background: hand-cut masonry (warped running bond,
+  inked joints, bevels, pits, cracks) on the towers, torch pillars and the panel slabs; a Voronoi cobblestone
+  floor in true perspective (horizon y 380), lit by the torches and the storm glow, 2x2 supersampled.
+- Torches: outer inked flame (4 S-curved tongues), middle and white-hot core layers, licks, a loose tongue,
+  embers, an iron bowl with a fire-lit rim. No pixels are taken from the reference artwork.

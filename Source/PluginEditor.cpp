@@ -1,7 +1,8 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #include "PluginEditor.h"
+#include "UI/Stone.h"
 #include "FactoryPresets.h"
 
 using namespace Theme;
@@ -34,7 +35,7 @@ namespace
 
 //==============================================================================
 ParamSwitch::ParamSwitch (UiContext& c, const char* id, Style s)
-    : ctx (c), paramIndex (GargoyleAudioProcessor::paramIndexForId (id)), style (s)
+    : ctx (c), paramIndex (NocturnalAudioProcessor::paramIndexForId (id)), style (s)
 {
     param = c.proc.apvts.getParameter (id);
     getProperties().set (learnProperty, paramIndex);
@@ -211,7 +212,7 @@ void AmpHead::paint (juce::Graphics& g)
         c.drawRoundedRectangle (gr, 6.0f, 3.0f);
         // logo plate
         auto logo = gr.withSizeKeepingCentre (460, 96);
-        glowText (c, "Gargoyle 65", logo, metal (66.0f), juce::Colour (0xffe9dcff), cyan, juce::Justification::centred);
+        glowText (c, "Raven Amp", logo, metal (66.0f), juce::Colour (0xffe9dcff), cyan, juce::Justification::centred);
         // faceplate
         auto fp = faceplate.toFloat();
         c.setGradientFill (juce::ColourGradient (juce::Colour (0xff2c2642), 0, fp.getY(), juce::Colour (0xff14101f), 0, fp.getBottom(), false));
@@ -308,12 +309,10 @@ void Pedal::paint (juce::Graphics& g)
     auto plate = juce::Rectangle<float> (r.getX() + 22, r.getY() + 126, r.getWidth() - 44, 54);
     g.setColour (juce::Colour (0xff04201b).withAlpha (0.85f));
     g.fillRoundedRectangle (plate, 6.0f);
-    g.setColour (juce::Colour (0xffe8ddff));
-    g.setFont (display (19.0f).boldened());
-    g.drawText ("CATHEDRAL 808", plate.withTrimmedBottom (20), juce::Justification::centredBottom, false);
+    glowText (g, "Miasma", plate.withTrimmedBottom (16).translated (0, 2), metal (30.0f), juce::Colour (0xffe8ddff), cyan, juce::Justification::centred);
     g.setColour (cyan);
     g.setFont (mono (11.0f));
-    g.drawText ("O V E R D R I V E", plate.withTrimmedTop (32), juce::Justification::centred, false);
+    g.drawText ("D R I V E", plate.withTrimmedTop (36), juce::Justification::centred, false);
 }
 
 //==============================================================================
@@ -322,8 +321,16 @@ void SidePanel::paint (juce::Graphics& g)
     auto r = getLocalBounds().toFloat();
     g.setColour (juce::Colours::black.withAlpha (0.45f));
     g.fillRoundedRectangle (r.translated (0, 6), 10.0f);
-    g.setGradientFill (juce::ColourGradient (juce::Colour (0xf01f1538), 0, 0, juce::Colour (0xf0120b24), 0, r.getBottom(), false));
-    g.fillRoundedRectangle (r, 10.0f);
+    {
+        // carved stone slab under a violet wash, so the controls stay easy to read
+        juce::Graphics::ScopedSaveState ss (g);
+        juce::Path shape;
+        shape.addRoundedRectangle (r, 10.0f);
+        g.reduceClipRegion (shape);
+        g.drawImageAt (Stone::slab(), -getX(), -(getY() - 420));
+        g.setGradientFill (juce::ColourGradient (juce::Colour (0x8c1f1538), 0, 0, juce::Colour (0xc4100a20), 0, r.getBottom(), false));
+        g.fillRect (r);
+    }
     g.setColour (accent);
     g.fillRoundedRectangle (r.withHeight (4.0f).reduced (8.0f, 0.0f), 2.0f);
     g.setColour (accent.withAlpha (0.35f));
@@ -390,7 +397,7 @@ void CabPanel::tick()
     if (c == Params::cabUser) s = ctx.proc.getUserIrName().isNotEmpty() ? ctx.proc.getUserIrName() : juce::String ("NO IR LOADED - CLICK LOAD IR");
     else if (c == Params::cabModelled) s = "BUILT-IN FILTER MODEL, NO IR";
     else if (c == Params::cabOff) s = "CAB OFF - FOR YOUR OWN IR LOADER";
-    else s = GargoyleAudioProcessor::irCredit (c);
+    else s = NocturnalAudioProcessor::irCredit (c);
     if (s != shownInfo) { shownInfo = s; repaint(); }
 }
 void CabPanel::paint (juce::Graphics& g)
@@ -502,7 +509,7 @@ void TunerDisplay::paint (juce::Graphics& g)
 }
 
 //==============================================================================
-void GargoyleAudioProcessorEditor::Canvas::paint (juce::Graphics& g)
+void NocturnalAudioProcessorEditor::Canvas::paint (juce::Graphics& g)
 {
     if (background.isNull())
     {
@@ -560,10 +567,24 @@ void GargoyleAudioProcessorEditor::Canvas::paint (juce::Graphics& g)
             p.lineTo (x0 + w, 470);
             p.closeSubPath();
             if (mirror) p.applyTransform (juce::AffineTransform::scale (-1.0f, 1.0f, x0 + w * 0.5f, 0.0f));
-            c.setGradientFill (juce::ColourGradient (juce::Colour (0xff2a1a4c), x0, top, juce::Colour (0xff120a26), x0, 470, false));
-            c.fillPath (p);
+            {
+                juce::Graphics::ScopedSaveState ss (c);
+                c.reduceClipRegion (p);
+                const auto bounds = p.getBounds().getSmallestIntegerContainer();
+                c.drawImageAt (Stone::masonry (bounds.getWidth() + 2, bounds.getHeight() + 2, mirror ? 31u : 29u, 30.0f, 17.0f,
+                                               juce::Colour (0xff46336e), 1.0f), bounds.getX(), bounds.getY());
+                // moonlight from the storm on the inner face, darkness towards the ground
+                juce::ColourGradient lit (juce::Colours::black.withAlpha (0.55f), mirror ? x0 + w : x0, 0,
+                                          juce::Colour (0xff4ff2cf).withAlpha (0.16f), mirror ? x0 : x0 + w, 0, false);
+                c.setGradientFill (lit);
+                c.fillPath (p);
+                c.setGradientFill (juce::ColourGradient (juce::Colour (0xff2a1458).withAlpha (0.25f), 0, top, juce::Colours::black.withAlpha (0.6f), 0, 470, false));
+                c.fillPath (p);
+            }
+            c.setColour (juce::Colour (0xff05030b));
+            c.strokePath (p, juce::PathStrokeType (2.2f));
             c.setColour (juce::Colour (0xffb98cff).withAlpha (0.35f));
-            c.strokePath (p, juce::PathStrokeType (1.2f));
+            c.strokePath (p, juce::PathStrokeType (1.0f));
             for (int k = 0; k < 3; ++k)   // glowing lancet windows
             {
                 const float wx = x0 + w * (0.22f + 0.24f * float (k)), wy = 230.0f + float (k % 2) * 60.0f;
@@ -575,28 +596,21 @@ void GargoyleAudioProcessorEditor::Canvas::paint (juce::Graphics& g)
         };
         tower (0, 112, false);
         tower (W - 112, 112, true);
-        // floor: stone flags in perspective
-        c.setGradientFill (juce::ColourGradient (juce::Colour (0xff1d1236), 0, 440, juce::Colour (0xff07040e), 0, H, false));
-        c.fillRect (0.0f, 440.0f, W, H - 440.0f);
-        c.setColour (juce::Colour (0xff3a2766).withAlpha (0.55f));
-        for (float x = -1600; x <= W + 1600; x += 140) c.drawLine (640, 380, x, H, 1.0f);
-        for (float t = 0.08f; t < 1.0f; t += 0.11f) { const float y = 440 + (H - 440) * t * t * 1.0f; c.drawLine (0, y, W, y, 1.0f); }
-        // purple fire braziers
-        for (float bx : { 56.0f, W - 56.0f })
+        // floor: cobblestones in perspective, lit by the storm and the two torches
+        const float torchX[] = { 58.0f, W - 58.0f };
         {
-            juce::ColourGradient fire (juce::Colour (0xffe8b0ff).withAlpha (0.9f), bx, 560, juce::Colour (0xff8a2cff).withAlpha (0.0f), bx, 470, false);
-            c.setGradientFill (fire);
-            juce::Path flame;
-            flame.startNewSubPath (bx - 26, 580); flame.cubicTo (bx - 30, 540, bx - 6, 530, bx - 4, 480); flame.cubicTo (bx + 6, 520, bx + 30, 530, bx + 26, 580); flame.closeSubPath();
-            c.fillPath (flame);
-            c.setGradientFill (juce::ColourGradient (juce::Colour (0xffb070ff).withAlpha (0.35f), bx, 560, juce::Colours::transparentBlack, bx + 120, 560, true));
-            c.fillEllipse (bx - 120, 440, 240, 240);
-            c.setColour (juce::Colour (0xff0d0819));
-            c.fillRoundedRectangle (bx - 34, 578, 68, 22, 6);
-            c.fillRect (bx - 10.0f, 598.0f, 20.0f, 120.0f);
-            c.setColour (juce::Colour (0xffb98cff).withAlpha (0.35f));
-            c.drawRoundedRectangle (bx - 34, 578, 68, 22, 6, 1.0f);
+            juce::Array<juce::Point<float>> lights;
+            lights.add ({ torchX[0], 500.0f });
+            lights.add ({ torchX[1], 500.0f });
+            c.drawImageAt (Stone::cobbleFloor (designWidth, designHeight - 440, 440, 640.0f, 380.0f, lights, { 640.0f, 430.0f }), 0, 440);
+            c.setGradientFill (juce::ColourGradient (juce::Colour (0xff0a0614).withAlpha (0.9f), 0, 440, juce::Colours::transparentBlack, 0, 452, false));
+            c.fillRect (0.0f, 440.0f, W, 12.0f);
+            c.setGradientFill (juce::ColourGradient (juce::Colours::transparentBlack, 0, 600, juce::Colours::black.withAlpha (0.55f), 0, H, false));
+            c.fillRect (0.0f, 600.0f, W, H - 600.0f);
         }
+        // purple-fire torches on stone pillars
+        Stone::drawTorch (c, torchX[0], 600.0f, H, 0.94f, 7u);
+        Stone::drawTorch (c, torchX[1], 600.0f, H, 0.94f, 19u);
         // bats
         for (auto p : { juce::Point<float> (240, 58), juce::Point<float> (300, 82), juce::Point<float> (1010, 66), juce::Point<float> (1060, 90) })
         {
@@ -609,16 +623,16 @@ void GargoyleAudioProcessorEditor::Canvas::paint (juce::Graphics& g)
         // header band
         c.setGradientFill (juce::ColourGradient (juce::Colour (0xe0060310), 0, 0, juce::Colour (0x00060310), 0, 96, false));
         c.fillRect (0.0f, 0.0f, W, 96.0f);
-        glowText (c, "Gargoyle Rig", juce::Rectangle<float> (26, 8, 420, 60), metal (52.0f), juce::Colour (0xffeadfff), juce::Colour (0xffc48cff), juce::Justification::centredLeft);
+        glowText (c, "Nocturnal Rig", juce::Rectangle<float> (26, 8, 420, 60), metal (52.0f), juce::Colour (0xffeadfff), juce::Colour (0xffc48cff), juce::Justification::centredLeft);
         c.setColour (cyan.withAlpha (0.85f));
         c.setFont (mono (11.5f));
-        c.drawText ("808  >  GATE  >  65 HEAD  >  4X12", juce::Rectangle<float> (30, 66, 420, 16), juce::Justification::centredLeft, false);
+        c.drawText ("MIASMA DRIVE  >  GATE  >  RAVEN AMP  >  4X12", juce::Rectangle<float> (30, 66, 420, 16), juce::Justification::centredLeft, false);
     }
     g.drawImageAt (background, 0, 0);
 }
 
 //==============================================================================
-GargoyleAudioProcessorEditor::GargoyleAudioProcessorEditor (GargoyleAudioProcessor& p)
+NocturnalAudioProcessorEditor::NocturnalAudioProcessorEditor (NocturnalAudioProcessor& p)
     : AudioProcessorEditor (p), proc (p), ctx (p), tunerDisplay (ctx), amp (ctx), pedal (ctx), gate (ctx),
       cabPanel (ctx, [this] { chooseIr(); }), levels (ctx), overlay (ctx, canvas)
 {
@@ -641,7 +655,7 @@ GargoyleAudioProcessorEditor::GargoyleAudioProcessorEditor (GargoyleAudioProcess
     saveButton.onClick = [this] { saveAsDialog(); };
     loadButton.onClick = [this] { importPreset(); };
     saveButton.setTooltip ("Save the current settings as a preset");
-    loadButton.setTooltip ("Load a preset file (.gargoyle) from anywhere");
+    loadButton.setTooltip ("Load a preset file (.nocturnal) from anywhere");
     learnButton.setClickingTogglesState (true);
     learnButton.setColour (juce::TextButton::buttonOnColourId, learn);
     learnButton.onClick = [this] { setLearnMode (learnButton.getToggleState()); };
@@ -658,13 +672,13 @@ GargoyleAudioProcessorEditor::GargoyleAudioProcessorEditor (GargoyleAudioProcess
     startTimerHz (30);
 }
 
-GargoyleAudioProcessorEditor::~GargoyleAudioProcessorEditor()
+NocturnalAudioProcessorEditor::~NocturnalAudioProcessorEditor()
 {
     proc.armCcLearn (-1);
     setLookAndFeel (nullptr);
 }
 
-void GargoyleAudioProcessorEditor::resized()
+void NocturnalAudioProcessorEditor::resized()
 {
     if (getWidth() <= 0) return;
     const float scale = float (getWidth()) / float (designWidth);
@@ -685,7 +699,7 @@ void GargoyleAudioProcessorEditor::resized()
     overlay.setBounds (0, 90, designWidth, designHeight - 90);
 }
 
-void GargoyleAudioProcessorEditor::timerCallback()
+void NocturnalAudioProcessorEditor::timerCallback()
 {
     updatePresetText();
     lcd.tick();
@@ -706,7 +720,7 @@ void GargoyleAudioProcessorEditor::timerCallback()
     if (overlay.isVisible() && (learnChanged || ++tickCount % 3 == 0)) overlay.repaint();
 }
 
-void GargoyleAudioProcessorEditor::setLearnMode (bool on)
+void NocturnalAudioProcessorEditor::setLearnMode (bool on)
 {
     ctx.learnMode = on;
     learnButton.setToggleState (on, juce::dontSendNotification);
@@ -716,13 +730,13 @@ void GargoyleAudioProcessorEditor::setLearnMode (bool on)
     if (on) setLcd ("LEARN: CLICK A CONTROL  //  ESC TO EXIT", learn); else lcd.clearMessage();
 }
 
-void GargoyleAudioProcessorEditor::armKnobLearn (int i)
+void NocturnalAudioProcessorEditor::armKnobLearn (int i)
 {
     proc.armCcLearn (i);
     setLcd ("LEARN: MOVE A KNOB OR FADER FOR " + paramTitle (i) + "  //  ESC CANCELS", learn);
 }
 
-bool GargoyleAudioProcessorEditor::keyPressed (const juce::KeyPress& k)
+bool NocturnalAudioProcessorEditor::keyPressed (const juce::KeyPress& k)
 {
     if (k != juce::KeyPress::escapeKey) return false;
     if (proc.getArmedCcParam() >= 0) { proc.armCcLearn (-1); setLcd ("LEARN: CANCELLED", learn); return true; }
@@ -731,14 +745,14 @@ bool GargoyleAudioProcessorEditor::keyPressed (const juce::KeyPress& k)
 }
 
 //==============================================================================
-void GargoyleAudioProcessorEditor::updatePresetText()
+void NocturnalAudioProcessorEditor::updatePresetText()
 {
     auto& pm = proc.presets;
     const int n = pm.getDisplayNumber();
     lcd.setText ((n > 0 ? juce::String (n).paddedLeft ('0', 2) : juce::String ("--")) + " // " + pm.getCurrentName() + (pm.isModified() ? " *" : ""));
 }
 
-void GargoyleAudioProcessorEditor::showPresetMenu()
+void NocturnalAudioProcessorEditor::showPresetMenu()
 {
     auto& pm = proc.presets;
     pm.refresh();
@@ -761,7 +775,7 @@ void GargoyleAudioProcessorEditor::showPresetMenu()
     m.addItem (exportId, "Export preset file...");
     m.addItem (folderId, "Open preset folder");
     m.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&lcd),
-                     [safe = juce::Component::SafePointer<GargoyleAudioProcessorEditor> (this)] (int r)
+                     [safe = juce::Component::SafePointer<NocturnalAudioProcessorEditor> (this)] (int r)
                      {
                          if (safe == nullptr || r == 0) return;
                          auto& p = safe->proc.presets;
@@ -776,14 +790,14 @@ void GargoyleAudioProcessorEditor::showPresetMenu()
                      });
 }
 
-void GargoyleAudioProcessorEditor::saveAsDialog()
+void NocturnalAudioProcessorEditor::saveAsDialog()
 {
     auto* w = new juce::AlertWindow ("SAVE PRESET", "Name for this preset:", juce::MessageBoxIconType::NoIcon, this);
     w->addTextEditor ("name", proc.presets.isCurrentUserPatch() ? proc.presets.getCurrentName() : juce::String ("MY RIG"));
     w->addButton ("SAVE", 1, juce::KeyPress (juce::KeyPress::returnKey));
     w->addButton ("CANCEL", 0, juce::KeyPress (juce::KeyPress::escapeKey));
     w->enterModalState (true, juce::ModalCallbackFunction::create (
-        [safe = juce::Component::SafePointer<GargoyleAudioProcessorEditor> (this), w] (int result)
+        [safe = juce::Component::SafePointer<NocturnalAudioProcessorEditor> (this), w] (int result)
         {
             if (safe == nullptr || result != 1) return;
             const auto name = PresetManager::sanitiseName (w->getTextEditorContents ("name"));
@@ -800,20 +814,20 @@ void GargoyleAudioProcessorEditor::saveAsDialog()
         }), true);
 }
 
-void GargoyleAudioProcessorEditor::saveTo (const juce::String& name)
+void NocturnalAudioProcessorEditor::saveTo (const juce::String& name)
 {
     if (proc.presets.saveUser (name)) setLcd ("SAVED: " + PresetManager::sanitiseName (name), orange);
     else setLcd ("COULDN'T SAVE - CHECK THE PRESET FOLDER", pink);
     updatePresetText();
 }
 
-void GargoyleAudioProcessorEditor::confirmDelete()
+void NocturnalAudioProcessorEditor::confirmDelete()
 {
     const auto name = proc.presets.getCurrentName();
     juce::AlertWindow::showAsync (juce::MessageBoxOptions().withIconType (juce::MessageBoxIconType::WarningIcon).withTitle ("DELETE PRESET?")
                                       .withMessage ("Delete \"" + name + "\"? The current settings stay loaded.").withButton ("DELETE").withButton ("CANCEL")
                                       .withAssociatedComponent (this),
-                                  [safe = juce::Component::SafePointer<GargoyleAudioProcessorEditor> (this), name] (int r)
+                                  [safe = juce::Component::SafePointer<NocturnalAudioProcessorEditor> (this), name] (int r)
                                   {
                                       if (safe == nullptr || r != 1) return;
                                       if (safe->proc.presets.deleteUser (safe->proc.presets.getCurrentIndex())) safe->setLcd ("DELETED: " + name, orange);
@@ -821,25 +835,25 @@ void GargoyleAudioProcessorEditor::confirmDelete()
                                   });
 }
 
-void GargoyleAudioProcessorEditor::importPreset()
+void NocturnalAudioProcessorEditor::importPreset()
 {
-    chooser = std::make_unique<juce::FileChooser> ("Load a Gargoyle Rig preset", PresetManager::getUserFolder(), "*.gargoyle");
+    chooser = std::make_unique<juce::FileChooser> ("Load a Nocturnal Rig preset", PresetManager::getUserFolder(), "*.nocturnal");
     chooser->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
-                          [safe = juce::Component::SafePointer<GargoyleAudioProcessorEditor> (this)] (const juce::FileChooser& fc)
+                          [safe = juce::Component::SafePointer<NocturnalAudioProcessorEditor> (this)] (const juce::FileChooser& fc)
                           {
                               if (safe == nullptr || fc.getResult() == juce::File()) return;
                               if (safe->proc.presets.importFromFile (fc.getResult())) safe->setLcd ("LOADED: " + fc.getResult().getFileNameWithoutExtension().toUpperCase(), orange);
-                              else safe->setLcd ("NOT A GARGOYLE RIG PRESET", pink);
+                              else safe->setLcd ("NOT A NOCTURNAL RIG PRESET", pink);
                               safe->updatePresetText();
                           });
 }
 
-void GargoyleAudioProcessorEditor::exportPreset()
+void NocturnalAudioProcessorEditor::exportPreset()
 {
-    const auto start = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory).getChildFile (proc.presets.getCurrentName() + ".gargoyle");
-    chooser = std::make_unique<juce::FileChooser> ("Export preset", start, "*.gargoyle");
+    const auto start = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory).getChildFile (proc.presets.getCurrentName() + ".nocturnal");
+    chooser = std::make_unique<juce::FileChooser> ("Export preset", start, "*.nocturnal");
     chooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::warnAboutOverwriting,
-                          [safe = juce::Component::SafePointer<GargoyleAudioProcessorEditor> (this)] (const juce::FileChooser& fc)
+                          [safe = juce::Component::SafePointer<NocturnalAudioProcessorEditor> (this)] (const juce::FileChooser& fc)
                           {
                               if (safe == nullptr || fc.getResult() == juce::File()) return;
                               if (safe->proc.presets.exportToFile (fc.getResult())) safe->setLcd ("EXPORTED: " + fc.getResult().getFileName().toUpperCase(), orange);
@@ -847,11 +861,11 @@ void GargoyleAudioProcessorEditor::exportPreset()
                           });
 }
 
-void GargoyleAudioProcessorEditor::chooseIr()
+void NocturnalAudioProcessorEditor::chooseIr()
 {
     chooser = std::make_unique<juce::FileChooser> ("Load a cabinet impulse response", juce::File (proc.getUserIrPath()), "*.wav;*.aif;*.aiff");
     chooser->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
-                          [safe = juce::Component::SafePointer<GargoyleAudioProcessorEditor> (this)] (const juce::FileChooser& fc)
+                          [safe = juce::Component::SafePointer<NocturnalAudioProcessorEditor> (this)] (const juce::FileChooser& fc)
                           {
                               if (safe == nullptr || fc.getResult() == juce::File()) return;
                               if (safe->proc.loadUserIr (fc.getResult())) safe->setLcd ("IR: " + fc.getResult().getFileNameWithoutExtension().toUpperCase(), orange);

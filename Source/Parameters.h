@@ -1,4 +1,4 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #pragma once
@@ -24,7 +24,7 @@ namespace Params
 
     struct Group { const char* prefix; const char* title; };
     constexpr std::array<Group, 11> groups {{
-        { "in", "INPUT" }, { "gate", "GATE" }, { "od", "808" }, { "amp", "AMP" }, { "rh", "RHYTHM" }, { "ld", "LEAD" },
+        { "in", "INPUT" }, { "gate", "GATE" }, { "od", "DRIVE" }, { "amp", "AMP" }, { "rh", "RHYTHM" }, { "ld", "LEAD" },
         { "eq", "AMP" }, { "pa", "AMP" }, { "cab", "CAB" }, { "out", "OUTPUT" }, { "tuner", "TUNER" } }};
 
     constexpr const char* channelChoices = "RHYTHM|LEAD";
@@ -40,13 +40,13 @@ namespace Params
         { "gate_on",     "Noise Gate",        "GATE",       0, 1, 1, U::Toggle, nullptr, true },
         { "gate_thresh", "Gate Threshold",    "THRESHOLD",  -90.0f, -20.0f, -62.0f, U::Db, nullptr, true },
 
-        // ---- Cathedral 808 (OD808-style overdrive)
+        // ---- Miasma Drive (OD808-style overdrive)
         { "od_on",       "Overdrive On",      "ON",         0, 1, 1, U::Toggle, nullptr, true },
         { "od_drive",    "Overdrive",         "OVERDRIVE",  0, 10, 0.0f, U::Dial, nullptr, true },
         { "od_tone",     "Overdrive Tone",    "TONE",       0, 10, 5.0f, U::Dial, nullptr, true },
         { "od_level",    "Overdrive Level",   "LEVEL",      0, 10, 10.0f, U::Dial, nullptr, true },
 
-        // ---- Gargoyle 65 (6505-style head)
+        // ---- Raven Amp (6505-style head)
         { "amp_channel", "Channel",           "CHANNEL",    0, 1, 1, U::Choice, channelChoices, true },
         { "rh_pre",      "Rhythm Pre Gain",   "PRE",        0, 10, 5.0f, U::Dial, nullptr, true },
         { "rh_bright",   "Rhythm Bright",     "BRIGHT",     0, 1, 0, U::Toggle, nullptr, true },

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-# Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+# Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
-Builds docs/GargoyleRig-User-Manual.pdf (same layout family as the Bassline YF-21 / X-9 manuals).
+Builds docs/NocturnalRig-User-Manual.pdf (same layout family as the Bassline YF-21 / X-9 manuals).
 
 Control names, ranges and defaults come from Source/Parameters.h and the preset table from
 Source/FactoryPresets.h, so the manual stays in step with the plugin. Panel pictures are cropped
-from docs/images/editor.png (written by GargoyleTests).
+from docs/images/editor.png (written by NocturnalTests).
 Requires: pip install reportlab pillow     Run from anywhere: python3 docs/manual/make_manual.py
 """
 import os, re, math
@@ -23,11 +23,11 @@ from reportlab.pdfbase.ttfonts import TTFont
 from PIL import Image as PILImage
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.join(ROOT, "docs", "GargoyleRig-User-Manual.pdf")
+OUT = os.path.join(ROOT, "docs", "NocturnalRig-User-Manual.pdf")
 IMG = os.path.join(ROOT, "docs", "images")
 CROPS = os.path.join(IMG, "manual")
-VERSION = re.search(r"project\(GargoyleRig VERSION ([0-9.]+)\)", open(os.path.join(ROOT, "CMakeLists.txt")).read()).group(1)
-NAME = "Gargoyle Rig"
+VERSION = re.search(r"project\(NocturnalRig VERSION ([0-9.]+)\)", open(os.path.join(ROOT, "CMakeLists.txt")).read()).group(1)
+NAME = "Nocturnal Rig"
 
 FONTS = os.path.join(ROOT, "Resources", "Fonts")
 pdfmetrics.registerFont(TTFont("Metal", os.path.join(FONTS, "MetalMania-Regular.ttf")))
@@ -149,8 +149,8 @@ def pv(vals, pid): return vals.get(pid, SPECS[pid]["default"])
 def chain():
     W = 6.5 * inch; H = 1.15 * inch
     d = Drawing(W, H)
-    blocks = [("GUITAR", "INPUT trim", MUTED), ("CATHEDRAL 808", "OD808-style", TEAL), ("GATE", "keyed from guitar", TEAL),
-              ("GARGOYLE 65", "preamp + tone stack", MAG), ("POWER AMP", "RES / PRES / sag", MAG), ("CABINET", "IR or model", LAV), ("OUTPUT", "level + safety clip", MUTED)]
+    blocks = [("GUITAR", "INPUT trim", MUTED), ("MIASMA DRIVE", "OD808-style", TEAL), ("GATE", "keyed from guitar", TEAL),
+              ("RAVEN AMP", "preamp + tone stack", MAG), ("POWER AMP", "RES / PRES / sag", MAG), ("CABINET", "IR or model", LAV), ("OUTPUT", "level + safety clip", MUTED)]
     bw, gap = 54, 10.5
     x = 0
     for i, (t, sub, col) in enumerate(blocks):
@@ -176,9 +176,9 @@ def on_cover(c, doc):
         c.setFillColor(colors.Color(0.27, 0.94, 0.78, alpha=0.012)); c.circle(w / 2, h - 3.2 * inch, i * 9, stroke=0, fill=1)
     c.setFillColor(LAV); c.rect(0.75 * inch, h - 2.95 * inch, w - 1.5 * inch, 2.5, stroke=0, fill=1)
     c.setFont("Metal", 56); c.setFillColor(colors.HexColor("#eadfff"))
-    c.drawString(0.75 * inch, h - 2.2 * inch, "Gargoyle Rig")
+    c.drawString(0.75 * inch, h - 2.2 * inch, "Nocturnal Rig")
     c.setFont("Mono", 12.5); c.setFillColor(TEALL)
-    c.drawString(0.78 * inch, h - 2.6 * inch, "808 > GATE > 65 HEAD > 4X12   //   GUITAR AMP SIMULATOR")
+    c.drawString(0.78 * inch, h - 2.6 * inch, "MIASMA DRIVE > GATE > RAVEN AMP > 4X12   //   GUITAR AMP SIMULATOR")
     c.setFont("Cinzel", 25); c.setFillColor(colors.white)
     c.drawString(0.75 * inch, h - 3.65 * inch, "USER MANUAL")
     c.setFont("Mono", 11); c.setFillColor(LAV)
@@ -192,7 +192,7 @@ def on_cover(c, doc):
 def on_page(c, doc):
     w, h = letter
     c.setFillColor(BG); c.rect(0, h - 0.42 * inch, w, 0.42 * inch, stroke=0, fill=1)
-    c.setFont("Metal", 14); c.setFillColor(colors.HexColor("#eadfff")); c.drawString(0.75 * inch, h - 0.3 * inch, "Gargoyle Rig")
+    c.setFont("Metal", 14); c.setFillColor(colors.HexColor("#eadfff")); c.drawString(0.75 * inch, h - 0.3 * inch, "Nocturnal Rig")
     c.setFont("Mono", 8.5); c.setFillColor(LAV); c.drawRightString(w - 0.75 * inch, h - 0.28 * inch, "USER MANUAL  //  v" + VERSION)
     c.setFillColor(TEALL); c.rect(0, h - 0.45 * inch, w * 0.5, 2, stroke=0, fill=1)
     c.setFillColor(LAV); c.rect(w * 0.5, h - 0.45 * inch, w * 0.5, 2, stroke=0, fill=1)
@@ -200,7 +200,7 @@ def on_page(c, doc):
 
 story = [NextPageTemplate("body"), PageBreak()]
 TOC = ["1  Welcome", "2  Installing", "3  Getting your guitar in", "4  Quick start", "5  The editor", "6  How it works",
-       "7  Cathedral 808", "8  Noise gate", "9  Gargoyle 65", "10  Cabinet and IRs", "11  Levels", "12  Presets",
+       "7  Miasma Drive", "8  Noise gate", "9  Raven Amp", "10  Cabinet and IRs", "11  Levels", "12  Presets",
        "13  The Black Dahlia Murder tone", "14  Recipes", "15  MIDI learn", "16  Troubleshooting", "17  Credits and license"]
 story += [P("Contents", "h1")] + [P(t, "toc") for t in TOC]
 story += [Spacer(1, 12), note("<b>In a hurry?</b> Sections 3 and 4 get you playing. Section 13 is about the "
@@ -215,9 +215,9 @@ story += [P("1  Welcome", "h1"),
             "on the same 0-10 scale, so settings you read off a real rig carry straight over."),
           P("What's inside", "h2")]
 story += bullets([
-    "<b>Cathedral 808</b> - OD808-style overdrive: OVERDRIVE, TONE, LEVEL and a footswitch.",
+    "<b>Miasma Drive</b> - OD808-style overdrive: OVERDRIVE, TONE, LEVEL and a footswitch.",
     "<b>Noise gate</b> - essential for tight high-gain playing; listens to the guitar, sits after the pedal.",
-    "<b>Gargoyle 65</b> - the two-channel head: Rhythm (PRE, BRIGHT, CRUNCH, POST), Lead (PRE, POST), LOW, MID, "
+    "<b>Raven Amp</b> - the two-channel head: Rhythm (PRE, BRIGHT, CRUNCH, POST), Lead (PRE, POST), LOW, MID, "
     "HIGH, RESONANCE, PRESENCE and the channel switch.",
     "<b>Cabinet</b> - five bundled impulse responses (from the open-source Guitarix project), a built-in filter "
     "model, or load your own IR.",
@@ -231,15 +231,15 @@ story += [PageBreak()]
 # 2
 story += [P("2  Installing", "h1"), P("Windows (64-bit)", "h2")]
 story += bullets([
-    f"<b>VST3:</b> copy the whole {M('Gargoyle Rig.vst3')} folder to {M('C:&#92;Program Files&#92;Common Files&#92;VST3&#92;')}, "
+    f"<b>VST3:</b> copy the whole {M('Nocturnal Rig.vst3')} folder to {M('C:&#92;Program Files&#92;Common Files&#92;VST3&#92;')}, "
     "then rescan plugins in your DAW. It appears as an effect (Distortion / Amp).",
-    f"<b>Standalone:</b> double-click {M('Gargoyle Rig.exe')}. The first time, Windows may say <i>\"Windows protected your "
+    f"<b>Standalone:</b> double-click {M('Nocturnal Rig.exe')}. The first time, Windows may say <i>\"Windows protected your "
     "PC\"</i> (the app isn't signed with a paid certificate): click <b>More info</b>, then <b>Run anyway</b>.",
 ])
 story += [P("Linux (x86_64)", "h2")]
 story += bullets([
-    f"<b>VST3:</b> copy {M('Gargoyle Rig.vst3')} to {M('~/.vst3/')} and rescan.",
-    f"<b>Standalone:</b> run {M('./&quot;Gargoyle Rig&quot;')} (first {M('chmod +x')} if needed). ALSA and JACK are "
+    f"<b>VST3:</b> copy {M('Nocturnal Rig.vst3')} to {M('~/.vst3/')} and rescan.",
+    f"<b>Standalone:</b> run {M('./&quot;Nocturnal Rig&quot;')} (first {M('chmod +x')} if needed). ALSA and JACK are "
     f"supported; with PipeWire, {M('pw-jack')} works too.",
 ])
 story += [PageBreak()]
@@ -248,7 +248,7 @@ story += [PageBreak()]
 story += [P("3  Getting your guitar in", "h1"),
           P("Plug the guitar into an <b>instrument (Hi-Z) input</b> of your audio interface. Then:")]
 story += bullets([
-    "<b>In a DAW:</b> put Gargoyle Rig on a mono audio track recording that input, and arm or monitor the track.",
+    "<b>In a DAW:</b> put Nocturnal Rig on a mono audio track recording that input, and arm or monitor the track.",
     "<b>Standalone:</b> Options (top-left) &gt; Audio/MIDI Settings: choose your interface, the guitar's input and "
     "your headphones or speakers. Start with headphones to avoid feedback.",
     "<b>Latency:</b> the plugin adds 4 samples. What you feel is the interface buffer: 64-128 samples (ASIO drivers "
@@ -267,7 +267,7 @@ story += [P("Setting the input level", "h2"),
 story += [P("4  Quick start", "h1")]
 story += bullets([
     "<b>1.</b> Get the guitar in (section 3).",
-    "<b>2.</b> Click the arrows beside the preset LCD and try <b>DAHLIA RHYTHM</b>: 808 boost, gate, lead channel, Mesa 4x12.",
+    "<b>2.</b> Click the arrows beside the preset LCD and try <b>DAHLIA RHYTHM</b>: Miasma Drive boost, gate, lead channel, Mesa 4x12.",
     "<b>3.</b> If the notes don't stop cleanly when you mute, raise the gate's THRESHOLD; if note tails get cut, lower it.",
     "<b>4.</b> Dial in: more or less gain on LEAD PRE, the bass with LOW and RESONANCE, the bite with HIGH and PRESENCE.",
     "<b>5.</b> Try the cabinets - each changes the voice a lot. Or LOAD IR... for one of your own.",
@@ -301,7 +301,7 @@ story += bullets([
     "<b>Preamp:</b> cascaded 12AX7 triode stages. Each has its coupling capacitor, cathode-bypass shelf and plate "
     "roll-off, and a tube curve that clips softly on one side (grid conduction) and harder on the other (cut-off). "
     "Big low notes push the grids into conduction and shift their bias - the woolly \"flub\" of an unboosted high-gain "
-    "amp, which the 808's bass cut in front avoids.",
+    "amp, which the drive's bass cut in front avoids.",
     "<b>Lead channel:</b> a tiny 2 nF coupling capacitor into a middle stage keeps the low end tight; a cold-biased "
     "stage and a cathode follower finish the saturation.",
     "<b>Tone stack:</b> after the gain stages (as on the real amp), modelled exactly as the passive treble / mid / "
@@ -314,7 +314,7 @@ story += bullets([
 story += [PageBreak()]
 
 # 7 pedal
-story += [P("7  Cathedral 808", "h1"),
+story += [P("7  Miasma Drive", "h1"),
           side(img(CP["pedal"], 2.1 * inch),
                [P("The overdrive pedal. In front of a high-gain amp it's usually used as a <b>boost</b>: OVERDRIVE at 0, "
                   "LEVEL high. That cuts the bass going into the amp and pushes the mids, so palm mutes tighten up and "
@@ -343,7 +343,7 @@ story += [CondPageBreak(3.5 * inch), P("8  Noise gate", "h1"),
           PageBreak()]
 
 # 9 amp
-story += [P("9  Gargoyle 65", "h1"), shot(CP["amp"], caption="The head: rhythm and lead channels, EQ, power amp, channel switch.")]
+story += [P("9  Raven Amp", "h1"), shot(CP["amp"], caption="The head: rhythm and lead channels, EQ, power amp, channel switch.")]
 story += [controls([
     ("amp_channel", "Click the switch: RHYTHM (clean to crunch) or LEAD (high gain). The unused channel's knobs dim."),
     ("rh_pre", "Rhythm channel gain."),
@@ -403,19 +403,19 @@ story += [P("11  Levels", "h1"),
 # 12 presets
 DESC = {
     "INIT": "Defaults: boost on, lead channel, 4x12.",
-    "DAHLIA RHYTHM": "Black Dahlia Murder-style rhythm (section 13): 808 boost, gate, Mesa 4x12.",
+    "DAHLIA RHYTHM": "Black Dahlia Murder-style rhythm (section 13): Miasma Drive boost, gate, Mesa 4x12.",
     "DAHLIA NOCTURNAL": "Nocturnal-era settings from song-tone guides: more gain and treble.",
     "CLASSIC BOOSTED": "A published OD808 + 6505+ setting: bright boost, scooped mids, lots of presence.",
     "DOWNTUNED TIGHT": "Low and resonance maxed with treble tamed - for B and below.",
     "BRUTAL DEATH": "More gain, low mids: heavy death metal rhythm.",
-    "808 PUSHED": "The 808 used as an overdrive into a mid-heavy lead channel.",
-    "MELODEATH LEAD": "More mids and a touch of 808 drive for solos and harmonised leads.",
+    "DRIVE PUSHED": "The Miasma Drive used as an overdrive into a mid-heavy lead channel.",
+    "MELODEATH LEAD": "More mids and a touch of Miasma Drive for solos and harmonised leads.",
     "UNBOOSTED LEAD": "The lead channel alone - hear what the boost does.",
     "RHYTHM CRUNCH": "Rhythm channel with CRUNCH: classic hard rock / thrash crunch.",
     "RHYTHM CLEAN": "Rhythm channel, BRIGHT on, 2x12: the clean sound.",
 }
 assert all(n in DESC for n, _ in PRESETS), [n for n, _ in PRESETS if n not in DESC]
-rows = [["PRESET", "WHAT IT IS", "808 D/T/L", "CH", "PRE/POST", "L/M/H", "RES/PR", "CAB"]]
+rows = [["PRESET", "WHAT IT IS", "DRIVE D/T/L", "CH", "PRE/POST", "L/M/H", "RES/PR", "CAB"]]
 for n, v in PRESETS:
     ch = int(pv(v, "amp_channel"))
     pre, post = (pv(v, "ld_pre"), pv(v, "ld_post")) if ch == 1 else (pv(v, "rh_pre"), pv(v, "rh_post"))
@@ -436,9 +436,9 @@ story += bullets([
     "A preset holds every control except the tuner mute, plus the path of your own IR if it uses one. MIDI CC "
     "assignments are saved with your project instead.",
 ])
-story += [table([["SYSTEM", "PRESET FOLDER"], ["Windows", "%APPDATA%&#92;Gargoyle Rig&#92;Presets"], ["Linux", "~/.config/Gargoyle Rig/Presets"]],
+story += [table([["SYSTEM", "PRESET FOLDER"], ["Windows", "%APPDATA%&#92;Nocturnal Rig&#92;Presets"], ["Linux", "~/.config/Nocturnal Rig/Presets"]],
                 [1.1 * inch, 5.4 * inch]),
-          P(f"Presets are small {M('.gargoyle')} XML files. Values are stored by control name in the knobs' own units, so "
+          P(f"Presets are small {M('.nocturnal')} XML files. Values are stored by control name in the knobs' own units, so "
             "they keep working in later versions."), PageBreak()]
 
 # 13 BDM
@@ -462,19 +462,19 @@ story += bullets([
     "Keep the gain lower than you think - definition matters at those tempos.",
     "The records also carry the guitars, pickups, mics, room and mixing - expect \"that rig\", not the album itself.",
 ])
-story += [Spacer(1, 6), note("Gargoyle Rig is not affiliated with or endorsed by The Black Dahlia Murder, Maxon or "
+story += [Spacer(1, 6), note("Nocturnal Rig is not affiliated with or endorsed by The Black Dahlia Murder, Maxon or "
                              "Peavey. The names describe the tone and gear that inspired the presets.", MUTED), PageBreak()]
 
 # 14 recipes
 story += [P("14  Recipes", "h1"),
           table([["GOAL", "TRY"],
-                 ["<b>Tighter palm mutes</b>", "808 on (OVERDRIVE 0, LEVEL 10), less LOW, less PRE."],
+                 ["<b>Tighter palm mutes</b>", "Miasma Drive on (OVERDRIVE 0, LEVEL 10), less LOW, less PRE."],
                  ["<b>More chug</b>", "RESONANCE up, LOW up a little, MESA 4X12."],
                  ["<b>Cut through a mix</b>", "MID up (5-6), PRESENCE up, HIGH no higher than 6."],
                  ["<b>Less fizz</b>", "HIGH and PRESENCE down, try 4X12 or HIGH GAIN cab, a little less PRE."],
-                 ["<b>Leads that sing</b>", "LEAD PRE 6-7, MID 6-7, 808 OVERDRIVE 1-3."],
+                 ["<b>Leads that sing</b>", "LEAD PRE 6-7, MID 6-7, drive OVERDRIVE 1-3."],
                  ["<b>Low tunings</b>", "LOW 5-6 with RESONANCE lower, or DOWNTUNED TIGHT for a scooped modern feel."],
-                 ["<b>Crunch</b>", "RHYTHM channel, CRUNCH on, PRE 5-7, 808 off."],
+                 ["<b>Crunch</b>", "RHYTHM channel, CRUNCH on, PRE 5-7, drive off."],
                  ["<b>Clean</b>", "RHYTHM channel, PRE 2-3, BRIGHT on, gate off, 2X12."],
                  ["<b>Your own cab</b>", "LOAD IR... or OFF and an IR loader after the plugin."]],
                 [1.6 * inch, 4.9 * inch], accent=LAV)]
@@ -486,7 +486,7 @@ story += bullets([
     "Click a control, then move a knob or fader on your controller; repeat for the next one. <b>Esc</b> cancels.",
     "Or right-click any control and choose <b>Learn MIDI CC...</b>.",
     "Switches (channel, footswitch, gate) flip at the middle of the controller's travel - so a footswitch pedal "
-    "sending CC can switch the 808 or the channel.",
+    "sending CC can switch the drive or the channel.",
     "Your DAW has to send MIDI to the effect (route the controller or a MIDI track to it).",
 ])
 story += [shot("learn_mode.png", width=5.4 * inch, caption="MIDI LEARN mode."), PageBreak()]
@@ -498,7 +498,7 @@ trouble = [
     ("Hiss / hum between notes", "Raise the gate THRESHOLD. Check the guitar's cable and grounding."),
     ("Note tails get cut off", "Lower the gate THRESHOLD."),
     ("Delay between picking and hearing", "Lower the interface buffer (64-128 samples, ASIO on Windows). The plugin adds 4 samples."),
-    ("Woolly, flubby low end", "Turn the 808 on (OVERDRIVE 0, LEVEL 10), lower LOW / RESONANCE, lower PRE."),
+    ("Woolly, flubby low end", "Turn the Miasma Drive on (OVERDRIVE 0, LEVEL 10), lower LOW / RESONANCE, lower PRE."),
     ("Harsh, fizzy top", "Lower HIGH and PRESENCE, try another cab or IR."),
     ("No sound", "Tuner mute is on (the tuner says MUTED - click it). Check CABINET isn't USER IR without an IR loaded."),
     ("USER IR does nothing", "Click LOAD IR... and pick a .wav. If a preset points at a moved IR, load it again."),

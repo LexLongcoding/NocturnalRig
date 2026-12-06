@@ -1,20 +1,20 @@
-GARGOYLE RIG - Linux (x86_64)
+NOCTURNAL RIG - Linux (x86_64)
 ==========================================
 
 VST3 PLUGIN
-  Copy the "Gargoyle Rig.vst3" folder to   ~/.vst3/
-    mkdir -p ~/.vst3 && cp -r "Gargoyle Rig.vst3" ~/.vst3/
+  Copy the "Nocturnal Rig.vst3" folder to   ~/.vst3/
+    mkdir -p ~/.vst3 && cp -r "Nocturnal Rig.vst3" ~/.vst3/
   Then rescan plugins in your DAW (Bitwig, Reaper, Ardour, Carla...).
   It appears as an effect (Fx / Distortion / Amp).
 
 GETTING THE GUITAR IN
-  Plug your guitar into an audio interface (an instrument / Hi-Z input), put Gargoyle Rig
+  Plug your guitar into an audio interface (an instrument / Hi-Z input), put Nocturnal Rig
   on that track and arm / monitor it. If the INPUT meter hits the top or everything sounds
   fuzzy even on the clean channel, turn INPUT down (hot pickups); if it's weak, turn it up.
   For low-latency monitoring use a small buffer (64-128 samples, ASIO on Windows).
 
 STANDALONE
-  ./"Gargoyle Rig"     (if needed first:  chmod +x "Gargoyle Rig")
+  ./"Nocturnal Rig"     (if needed first:  chmod +x "Nocturnal Rig")
   Click "Options" (top-left) -> "Audio/MIDI Settings..." to choose ALSA or JACK and
   your input / output devices.
 
@@ -23,8 +23,8 @@ REQUIREMENTS
   JACK is optional and loaded only if installed.
 
 PRESETS
-  ~/.config/Gargoyle Rig/Presets
+  ~/.config/Nocturnal Rig/Presets
 
 LICENSE
-  Gargoyle Rig is free, open-source software under the GNU AGPL v3.0 or
+  Nocturnal Rig is free, open-source software under the GNU AGPL v3.0 or
   later (see LICENSE.txt).

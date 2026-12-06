@@ -1,4 +1,4 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #include "Widgets.h"
@@ -41,7 +41,7 @@ void showParamMenu (UiContext& ctx, juce::Component& target, int paramIndex, std
 
 //==============================================================================
 Knob::Knob (UiContext& c, const char* paramId, juce::Colour accent, bool large)
-    : ctx (c), paramIndex (GargoyleAudioProcessor::paramIndexForId (paramId)), isLarge (large)
+    : ctx (c), paramIndex (NocturnalAudioProcessor::paramIndexForId (paramId)), isLarge (large)
 {
     jassert (paramIndex >= 0);
     const auto& spec = Params::specs[paramIndex];
@@ -94,7 +94,7 @@ void Knob::paint (juce::Graphics& g)
 
 //==============================================================================
 ParamToggle::ParamToggle (UiContext& c, const char* paramId, const juce::String& t, juce::Colour accent)
-    : juce::TextButton (t), ctx (c), paramIndex (GargoyleAudioProcessor::paramIndexForId (paramId))
+    : juce::TextButton (t), ctx (c), paramIndex (NocturnalAudioProcessor::paramIndexForId (paramId))
 {
     jassert (paramIndex >= 0);
     getProperties().set (learnProperty, paramIndex);
@@ -111,7 +111,7 @@ void ParamToggle::mouseDown (const juce::MouseEvent& e)
 }
 
 ParamCombo::ParamCombo (UiContext& c, const char* paramId, juce::Colour accent)
-    : ctx (c), paramIndex (GargoyleAudioProcessor::paramIndexForId (paramId))
+    : ctx (c), paramIndex (NocturnalAudioProcessor::paramIndexForId (paramId))
 {
     jassert (paramIndex >= 0);
     getProperties().set (learnProperty, paramIndex);

@@ -1,4 +1,4 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #pragma once
@@ -11,12 +11,12 @@
 #include <array>
 #include <atomic>
 
-class GargoyleAudioProcessor : public juce::AudioProcessor,
+class NocturnalAudioProcessor : public juce::AudioProcessor,
                                private juce::AsyncUpdater
 {
 public:
-    GargoyleAudioProcessor();
-    ~GargoyleAudioProcessor() override;
+    NocturnalAudioProcessor();
+    ~NocturnalAudioProcessor() override;
 
     void prepareToPlay (double sampleRate, int samplesPerBlock) override;
     void releaseResources() override {}
@@ -25,7 +25,7 @@ public:
 
     juce::AudioProcessorEditor* createEditor() override;
     bool hasEditor() const override { return true; }
-    const juce::String getName() const override { return "Gargoyle Rig"; }
+    const juce::String getName() const override { return "Nocturnal Rig"; }
     bool acceptsMidi() const override { return true; }
     bool producesMidi() const override { return false; }
     bool isMidiEffect() const override { return false; }
@@ -34,7 +34,7 @@ public:
     int getNumPrograms() override { return 1; }
     int getCurrentProgram() override { return 0; }
     void setCurrentProgram (int) override {}
-    const juce::String getProgramName (int) override { return "Gargoyle Rig"; }
+    const juce::String getProgramName (int) override { return "Nocturnal Rig"; }
     void changeProgramName (int, const juce::String&) override {}
 
     void getStateInformation (juce::MemoryBlock&) override;
@@ -106,5 +106,5 @@ private:
     std::atomic<int> learnCcParam { -1 }, ccLearnCount { 0 }, lastLearnedCc { -1 };
     std::array<std::atomic<int>, numCcs> ccToParam;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (GargoyleAudioProcessor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (NocturnalAudioProcessor)
 };

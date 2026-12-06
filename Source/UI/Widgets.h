@@ -1,4 +1,4 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 #pragma once
@@ -10,9 +10,9 @@
 // Shared by every widget: the processor plus callbacks into the editor.
 struct UiContext
 {
-    explicit UiContext (GargoyleAudioProcessor& p) : proc (p) {}
+    explicit UiContext (NocturnalAudioProcessor& p) : proc (p) {}
 
-    GargoyleAudioProcessor& proc;
+    NocturnalAudioProcessor& proc;
     bool learnMode = false;
     std::function<void (const juce::String&, juce::Colour)> setLcd;
     std::function<void (int param)> armKnobLearn;    // from a control's right-click menu

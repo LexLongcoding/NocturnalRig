@@ -1,4 +1,4 @@
-// Gargoyle Rig - Copyright (C) 2026 LexLongcoding
+// Nocturnal Rig - Copyright (C) 2026 LexLongcoding
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // DSP-only checks, no JUCE:  g++ -std=c++17 -O2 -ISource Tests/dsp_test.cpp -o dsp_test && ./dsp_test
@@ -125,15 +125,15 @@ int main()
         const float off80 = run (80), off1k = run (1000);
         s.odOn = true; s.odDrive = 0; s.odLevel = 10; s.odTone = 5;
         const float on80 = run (80), on1k = run (1000);
-        std::printf ("808 boost: 80 Hz %+.1f dB, 1 kHz %+.1f dB\n", on80 - off80, on1k - off1k);
-        check (on1k - off1k > (on80 - off80) + 3, "808 boost tightens: more gain at 1 kHz than at 80 Hz", (on1k - off1k) - (on80 - off80));
+        std::printf ("Miasma Drive boost: 80 Hz %+.1f dB, 1 kHz %+.1f dB\n", on80 - off80, on1k - off1k);
+        check (on1k - off1k > (on80 - off80) + 3, "Miasma Drive boost tightens: more gain at 1 kHz than at 80 Hz", (on1k - off1k) - (on80 - off80));
     }
 
     // ---- every channel / setting stays finite and in a sane level range
     {
         rig::Settings s;
         const auto r = play (s, chug);
-        std::printf ("default (lead, 808 boost): out %.1f dBFS rms, peak %.2f\n", r.outRmsDb, r.outPeak);
+        std::printf ("default (lead, Miasma Drive boost): out %.1f dBFS rms, peak %.2f\n", r.outRmsDb, r.outPeak);
         check (r.finite && r.outPeak <= 1.0f && r.outRmsDb > -30 && r.outRmsDb < -6, "lead + boost: level sensible (dBFS rms)", r.outRmsDb);
         s.channel = 0; s.rhPre = 3; const auto c = play (s, open);
         check (c.finite && c.outRmsDb > -40, "rhythm clean-ish: finite and audible", c.outRmsDb);
