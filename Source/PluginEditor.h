@@ -6,6 +6,7 @@
 #include "PluginProcessor.h"
 #include "UI/Theme.h"
 #include "UI/Widgets.h"
+#include "UI/Stone.h"
 
 // One scene on a fixed 1280x760 canvas (scaled to the window): a night cathedral, the
 // RAVEN AMP head in the middle, the MIASMA DRIVE on the floor, and the GATE, CAB and
@@ -75,6 +76,7 @@ protected:
     UiContext& ctx;
     juce::String title;
     juce::Colour accent;
+    juce::SharedResourcePointer<Stone::Slab> slab;
 };
 
 class GatePanel : public SidePanel

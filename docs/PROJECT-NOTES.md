@@ -1,6 +1,6 @@
 # Nocturnal Rig - project notes
 
-Last updated 2026-12-06, version 0.1.1. AGPL-3.0-or-later, copyright LexLongcoding.
+Last updated 2026-12-06, version 0.1.2. AGPL-3.0-or-later, copyright LexLongcoding.
 Sister projects: Bassline YF-21, X-9 Bass Synth Compressor, Decu6000 (shared widget, preset and MIDI-learn code).
 
 ## What it is
@@ -49,3 +49,10 @@ Raven Amp (5150/6505-style head) -> cab (5 Guitarix IRs, modelled cab, user IR, 
   now 4 ms and at most 60 % of the stage's cut-off.
 - Regression check in dsp_test: lead PRE 9 + drive, H2 must stay 6 dB under the fundamental at 330/659/1318 Hz.
 - Preset output trims re-matched (all within 0.3 dB of INIT).
+
+## 0.1.2 fix: host hang on close (Windows / Cubase)
+- The panel stone slab was a function-local static juce::Image. In JUCE 8 on Windows images are Direct2D
+  objects; a static one is only freed at DLL unload, after JUCE's graphics shutdown, which can hang the host.
+  Now a juce::SharedResourcePointer<Stone::Slab> held by each panel: it is freed when the last editor closes.
+- Procedural images are generated as SoftwareImageType (CPU) images. Rule: no static juce::Image, Typeface,
+  or other graphics objects anywhere in the plugin.

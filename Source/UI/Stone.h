@@ -21,8 +21,14 @@ namespace Stone
     juce::Image cobbleFloor (int w, int h, int top, float vanishX, float horizonY,
                              const juce::Array<juce::Point<float>>& torches, juce::Point<float> glow);
 
-    // Dark carved slab, 1280 x 340, shared by the bottom panels.
-    const juce::Image& slab();
+    // Dark carved slab, 1280 x 340, shared by the bottom panels. Hold it with
+    // juce::SharedResourcePointer<Stone::Slab>: it lives only while an editor is open. (A static
+    // image would be freed at DLL unload - on Windows a Direct2D image freed that late can hang the host.)
+    struct Slab
+    {
+        Slab();
+        juce::Image image;
+    };
 
     // Stone pillar + iron bowl + layered, inked purple flame. bowlY = rim of the bowl.
     void drawTorch (juce::Graphics&, float cx, float bowlY, float floorY, float scale, juce::uint32 seed);

@@ -58,7 +58,7 @@ namespace Stone
 
     juce::Image masonry (int w, int h, juce::uint32 seed, float bw, float bh, juce::Colour base, float contrast)
     {
-        juce::Image img (juce::Image::ARGB, juce::jmax (1, w), juce::jmax (1, h), false);
+        juce::Image img (juce::Image::ARGB, juce::jmax (1, w), juce::jmax (1, h), false, juce::SoftwareImageType());
         juce::Image::BitmapData bd (img, juce::Image::BitmapData::writeOnly);
         const Rgb b { base.getFloatRed(), base.getFloatGreen(), base.getFloatBlue() };
         for (int y = 0; y < img.getHeight(); ++y)
@@ -99,7 +99,7 @@ namespace Stone
     juce::Image cobbleFloor (int w, int h, int top, float vanishX, float horizonY,
                              const juce::Array<juce::Point<float>>& torches, juce::Point<float> glow)
     {
-        juce::Image img (juce::Image::ARGB, w, h, false);
+        juce::Image img (juce::Image::ARGB, w, h, false, juce::SoftwareImageType());
         juce::Image::BitmapData bd (img, juce::Image::BitmapData::writeOnly);
         constexpr float camH = 7.0f, focal = 700.0f;
         constexpr juce::uint32 seed = 4242;
@@ -166,11 +166,7 @@ namespace Stone
         return img;
     }
 
-    const juce::Image& slab()
-    {
-        static const juce::Image img = masonry (1280, 340, 77, 176.0f, 68.0f, juce::Colour (0xff35265c), 1.0f);
-        return img;
-    }
+    Slab::Slab() : image (masonry (1280, 340, 77, 176.0f, 68.0f, juce::Colour (0xff35265c), 1.0f)) {}
 
     //==========================================================================
     namespace

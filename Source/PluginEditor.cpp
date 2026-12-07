@@ -327,7 +327,7 @@ void SidePanel::paint (juce::Graphics& g)
         juce::Path shape;
         shape.addRoundedRectangle (r, 10.0f);
         g.reduceClipRegion (shape);
-        g.drawImageAt (Stone::slab(), -getX(), -(getY() - 420));
+        g.drawImageAt (slab->image, -getX(), -(getY() - 420));
         g.setGradientFill (juce::ColourGradient (juce::Colour (0x8c1f1538), 0, 0, juce::Colour (0xc4100a20), 0, r.getBottom(), false));
         g.fillRect (r);
     }
