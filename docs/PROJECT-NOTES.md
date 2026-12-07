@@ -1,6 +1,6 @@
 # Nocturnal Rig - project notes
 
-Last updated 2026-12-06, version 0.1.0. AGPL-3.0-or-later, copyright LexLongcoding.
+Last updated 2026-12-06, version 0.1.1. AGPL-3.0-or-later, copyright LexLongcoding.
 Sister projects: Bassline YF-21, X-9 Bass Synth Compressor, Decu6000 (shared widget, preset and MIDI-learn code).
 
 ## What it is
@@ -40,3 +40,12 @@ Raven Amp (5150/6505-style head) -> cab (5 Guitarix IRs, modelled cab, user IR, 
   floor in true perspective (horizon y 380), lit by the torches and the storm glow, 2x2 supersampled.
 - Torches: outer inked flame (4 S-curved tongues), middle and white-hot core layers, licks, a loose tongue,
   embers, an iron bowl with a fire-lit rim. No pixels are taken from the reference artwork.
+
+## 0.1.1 fix: octave-up "doubling" on the lead channel
+- `triode()` used `x + 0.06 x^2` unbounded; below about -8 V on the grid the square term won and big negative
+  swings came out positive (full-wave rectification), so the cascaded lead stages produced an octave above
+  every mid/high note (H2 up to +25 dB over the fundamental). The square term now only acts over +-3 V.
+- Grid blocking was also too strong (1.5 ms charge, shift up to -4 V, parking the cold stage past cut-off):
+  now 4 ms and at most 60 % of the stage's cut-off.
+- Regression check in dsp_test: lead PRE 9 + drive, H2 must stay 6 dB under the fundamental at 330/659/1318 Hz.
+- Preset output trims re-matched (all within 0.3 dB of INIT).

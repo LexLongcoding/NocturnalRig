@@ -205,6 +205,31 @@ int main()
         }
     }
 
+
+    // ---- no octave-up "doubling": the lead channel must not rectify mid / high notes
+    {
+        const float osr = 192000.0f;
+        for (double f0 : { 329.63, 659.26, 1318.5 })
+        {
+            rig::Rig rg; rg.prepare (osr);
+            rig::Settings st; st.gateOn = false; st.channel = 1; st.ldPre = 9.0f; st.odOn = true; st.odDrive = 3.0f;
+            rg.setSettings (st);
+            std::vector<float> x (static_cast<size_t> (osr * 0.5f));
+            for (size_t i = 0; i < x.size(); ++i) x[i] = float (0.4 * std::sin (2 * rig::pi * f0 * double (i) / osr));
+            rg.process (x.data(), int (x.size()));
+            auto harm = [&] (int k)
+            {
+                const size_t start = x.size() / 3, m = x.size() - start; std::complex<double> acc = 0;
+                for (size_t i = 0; i < m; ++i)
+                    acc += double (x[start + i]) * (0.5 - 0.5 * std::cos (2 * rig::pi * double (i) / double (m))) * std::polar (1.0, -2 * rig::pi * k * f0 * double (i) / osr);
+                return std::abs (acc);
+            };
+            const double h2 = 20 * std::log10 (harm (2) / harm (1));
+            char label[96]; std::snprintf (label, sizeof label, "lead PRE 9 at %.0f Hz: octave (H2) well below the note (dB)", f0);
+            check (h2 < -6.0, label, h2);
+        }
+    }
+
     std::printf ("\n%d checks, %d failed\n", checks, failures);
     return failures == 0 ? 0 : 1;
 }

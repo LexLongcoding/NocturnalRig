@@ -125,15 +125,20 @@ namespace rig
     // positive swing meets grid conduction (soft, ~ +1.1 V), negative swing meets cut-off.
     inline float triode (float x, float cutoff)
     {
-        const float curved = x + 0.06f * x * x;                       // 2nd-harmonic curvature
+        // 2nd-harmonic curvature, only over the stage's working range: an unbounded x + 0.06 x^2 turns
+        // round below -8 V and flips big negative swings positive (full-wave rectification).
+        const float xq = std::min (std::max (x, -3.0f), 3.0f);
+        const float curved = x + 0.06f * xq * xq;
         if (curved >= 0.0f) return 1.1f * std::tanh (curved / 1.1f);
         const float c = std::max (cutoff, 0.2f);
         return -c * std::tanh (-curved / c);
     }
 
-    // Grid blocking: when the grid swings positive it conducts and charges the coupling cap,
+        // Grid blocking: when the grid swings positive it conducts and charges the coupling cap,
     // pushing the bias colder until the cap discharges through the grid leak. Big low notes do
     // this most - the "flub" of an unboosted high-gain amp that a mid-boost pedal in front avoids.
+    // Charging through the grid stopper (~4 ms), at most 60 % of the cut-off voltage, so a stage
+    // is pushed colder but never parked fully past cut-off.
     struct TubeStage
     {
         float gain = 50.0f;           // midband voltage gain (inverting)
@@ -147,7 +152,7 @@ namespace rig
             plateLp.set (plateLpHz, fs);
             cathodeShelf.lowShelf (shelfHz, shelfDb, fs);
             gain = g; cutoff = cut;
-            charge = 1.0f - std::exp (-1.0f / (0.0015f * fs));                       // through grid current
+            charge = 1.0f - std::exp (-1.0f / (0.004f * fs));                       // through grid current + stopper
             discharge = std::exp (-2.0f * float (pi) * couplingHz / fs);              // coupling cap x grid leak
         }
         void reset() { couplingHp.reset(); plateLp.reset(); cathodeShelf.reset(); shift = 0.0f; }
@@ -155,7 +160,7 @@ namespace rig
         {
             float v = cathodeShelf.process (couplingHp.hp (x)) + shift;
             if (v > 0.9f) shift -= (v - 0.9f) * charge;
-            shift = std::max (shift * discharge, -4.0f);
+            shift = std::max (shift * discharge, -0.6f * cutoff);
             return plateLp.lp (-gain * triode (v, cutoff));
         }
     };

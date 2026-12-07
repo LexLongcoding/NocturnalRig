@@ -53,44 +53,44 @@ namespace FactoryPresets
                 { "od_on", 1 }, { "od_drive", 0.0 }, { "od_tone", 5.0 }, { "od_level", 10.0 },
                 { "amp_channel", 1 }, { "ld_pre", 9.0 }, { "ld_post", 7.5 },
                 { "eq_low", 6.0 }, { "eq_mid", 4.5 }, { "eq_high", 7.0 }, { "pa_res", 5.0 }, { "pa_pres", 6.5 },
-                { "gate_on", 1 }, { "gate_thresh", -56.0 }, { "cab_type", 1 }, { "out_level", -9.0 } } },
+                { "gate_on", 1 }, { "gate_thresh", -56.0 }, { "cab_type", 1 }, { "out_level", -6.5 } } },
 
             { "CLASSIC BOOSTED", {
                 { "od_drive", 0.0 }, { "od_tone", 10.0 }, { "od_level", 10.0 },
                 { "ld_pre", 6.0 }, { "ld_post", 3.0 }, { "eq_low", 6.0 }, { "eq_mid", 3.0 }, { "eq_high", 5.0 },
-                { "pa_res", 6.0 }, { "pa_pres", 8.0 }, { "out_level", 4.0 } } },
+                { "pa_res", 6.0 }, { "pa_pres", 8.0 }, { "out_level", 4.5 } } },
 
             { "DOWNTUNED TIGHT", {
                 { "od_drive", 0.0 }, { "od_tone", 4.0 }, { "od_level", 10.0 },
                 { "ld_pre", 5.0 }, { "ld_post", 3.0 }, { "eq_low", 10.0 }, { "eq_mid", 4.0 }, { "eq_high", 3.5 },
-                { "pa_res", 10.0 }, { "pa_pres", 4.0 }, { "out_level", 6.0 } } },
+                { "pa_res", 10.0 }, { "pa_pres", 4.0 }, { "out_level", 8.0 } } },
 
             { "BRUTAL DEATH", {
                 { "od_drive", 0.0 }, { "od_tone", 5.0 }, { "od_level", 10.0 },
                 { "ld_pre", 7.0 }, { "ld_post", 2.5 }, { "eq_low", 6.5 }, { "eq_mid", 3.0 }, { "eq_high", 5.5 },
-                { "pa_res", 6.0 }, { "pa_pres", 4.0 }, { "gate_thresh", -54.0 }, { "out_level", 6.5 } } },
+                { "pa_res", 6.0 }, { "pa_pres", 4.0 }, { "gate_thresh", -54.0 }, { "out_level", 8.5 } } },
 
             { "DRIVE PUSHED", {
                 { "od_drive", 3.0 }, { "od_tone", 1.5 }, { "od_level", 3.0 },
                 { "ld_pre", 6.0 }, { "ld_post", 2.5 }, { "eq_low", 7.0 }, { "eq_mid", 6.5 }, { "eq_high", 4.0 },
-                { "pa_res", 6.5 }, { "pa_pres", 5.0 }, { "out_level", 7.5 } } },
+                { "pa_res", 6.5 }, { "pa_pres", 5.0 }, { "out_level", 10.5 } } },
 
             { "MELODEATH LEAD", {
                 { "od_drive", 1.0 }, { "od_tone", 6.0 }, { "od_level", 10.0 },
                 { "ld_pre", 6.5 }, { "ld_post", 5.0 }, { "eq_low", 6.0 }, { "eq_mid", 6.5 }, { "eq_high", 6.0 },
-                { "pa_res", 5.0 }, { "pa_pres", 6.0 }, { "gate_thresh", -70.0 }, { "out_level", -4.0 } } },
+                { "pa_res", 5.0 }, { "pa_pres", 6.0 }, { "gate_thresh", -70.0 }, { "out_level", -2.0 } } },
 
             { "UNBOOSTED LEAD", {
                 { "od_on", 0 }, { "ld_pre", 7.0 }, { "ld_post", 4.0 }, { "eq_low", 6.0 }, { "eq_mid", 5.0 }, { "eq_high", 6.0 },
-                { "pa_res", 6.0 }, { "pa_pres", 6.0 }, { "out_level", 0.5 } } },
+                { "pa_res", 6.0 }, { "pa_pres", 6.0 }, { "out_level", 1.0 } } },
 
             { "RHYTHM CRUNCH", {
                 { "od_on", 0 }, { "amp_channel", 0 }, { "rh_pre", 6.0 }, { "rh_crunch", 1 }, { "rh_post", 5.0 },
-                { "eq_low", 5.5 }, { "eq_mid", 6.0 }, { "eq_high", 6.0 }, { "pa_res", 4.0 }, { "pa_pres", 5.0 }, { "out_level", -8.0 } } },
+                { "eq_low", 5.5 }, { "eq_mid", 6.0 }, { "eq_high", 6.0 }, { "pa_res", 4.0 }, { "pa_pres", 5.0 }, { "out_level", -5.0 } } },
 
             { "RHYTHM CLEAN", {
                 { "od_on", 0 }, { "gate_on", 0 }, { "amp_channel", 0 }, { "rh_pre", 2.5 }, { "rh_bright", 1 }, { "rh_post", 6.0 },
-                { "eq_low", 5.0 }, { "eq_mid", 6.0 }, { "eq_high", 6.0 }, { "pa_res", 3.0 }, { "pa_pres", 4.0 }, { "cab_type", 3 }, { "out_level", -8.0 } } },
+                { "eq_low", 5.0 }, { "eq_mid", 6.0 }, { "eq_high", 6.0 }, { "pa_res", 3.0 }, { "pa_pres", 4.0 }, { "cab_type", 3 }, { "out_level", -4.5 } } },
         };
         return presets;
     }
